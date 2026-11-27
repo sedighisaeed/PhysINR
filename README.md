@@ -1,13 +1,15 @@
 # PhysINR-Zero — HydroBench
 
 **PhysINR-Zero: zero-shot underwater image enhancement with physics-constrained
-coordinate fields, evaluated under a leakage-guarded re-benchmarking protocol.**
+coordinate fields, evaluated under a leakage-audited re-benchmarking protocol.**
 
-This repository accompanies the submission to the *IEEE Journal of Oceanic
-Engineering*. It contains the complete evaluation code (HydroBench), the
-PhysINR-Zero method and its trained checkpoint, the dataset manifests, the
-measured results behind every number in the manuscript, and the manuscript
-source.
+This repository accompanies the submission to the *Journal of Electronic
+Imaging* (SPIE, ISSN 1017-9909). It contains the complete evaluation code
+(HydroBench), the PhysINR-Zero method and its trained checkpoint, the dataset
+manifests, and the measured results behind every number in the manuscript.
+The manuscript source and submission package are kept out of the repository.
+Earlier versions of the manuscript were submitted to the IEEE Journal of
+Oceanic Engineering, Neurocomputing and Displays.
 
 ## Authors
 
@@ -22,7 +24,6 @@ source.
 hydro_bench/            the benchmark framework: runners, metrics, methods,
                         dataset manager, statistics, reporter, tests
   configs/              dataset / method / downstream registries (YAML)
-  datasets/manifests/   committed sha256 manifests + splits for every dataset
   methods/classical/    UDCP, Multi-Scale Retinex
   methods/deep/         adapters for Water-Net, FUnIE-GAN, UIEC2-Net,
                         U-Shape Transformer, Five A+, TOPAL, WaterMamba, ...
@@ -37,21 +38,15 @@ results/
                         stage (PSNR/UCIQE + per-metric tables)
   ablations/            the fifteen-variant UIEB ablation (40 images, per-image)
   figures/              every figure of the manuscript (PDF) + PNG mirrors
-  latex/                manuscript_joe.tex/.pdf/.bbl, references.bib,
-                        supplementary_joe.tex/.pdf, IEEEtran class/bst
-  joe_package/          cover letter, submission checklist + manifest, and
-                        PhysINR-Zero_JOE_submission.zip (the upload package)
+                        (the manuscript LaTeX/submission package itself is kept
+                        out of the repo; only measured results and artwork live
+                        here)
 weights/physinr_zero_v4.pt   the trained checkpoint used for every number in
                         the paper (display_norm=True; 56 KB)
-experiments/            the figure/table/statistics build pipeline:
+experiments/            the figure/table/statistics pipeline that consumes
+                        the results/ JSON files:
                         merge_results -> make_figures -> make_uieb_tables ->
-                        rank_summary -> stats_for_prose -> make_panel_figures,
-                        plus build_latex_joe (manuscript) and the audits
-paper/02_manuscript/    the Markdown source of the manuscript sections
-paper/04_tables/        the generated LaTeX/markdown tables
-docs/TECHNICAL_SPEC.md  the full derivation: image-formation model, Jerlov
-                        parameterisation, loss groups, hyperparameters
-docs/METHODOLOGY_RESOLUTION.md   resolutions of ambiguous specification points
+                        rank_summary -> stats_for_prose -> make_panel_figures
 ```
 
 ## Getting started
@@ -97,21 +92,29 @@ dataset, and the refusal is part of the test suite.
 
 ## Reproducing the paper's numbers
 
+The manuscript numbers come from `results/merged_results/` (main comparison),
+`results/ablations/` (fifteen UIEB variants over the first 40 test images,
+produced by
+`hydro_bench/methods/deep/physinr_zero/experiments/run_physinr_zero_v4.sh`)
+and `results/physinr_results_v4/` (the display-normalisation rerun).
+
 ```bash
 # main results (per-dataset results.json files in results/merged_results/)
 python hydro_bench/run_benchmark.py run --dataset UIEB --split test \
     --limit 134 --methods PhysINR-Zero --resume
 
-# ablation: fifteen variants over the first 40 UIEB test images
-bash experiments/rerun_ablations_displaynorm.sh
-
-# figures, tables, statistics, then the manuscript itself
+# figures, tables, statistics
 python3 experiments/merge_results.py
 python3 experiments/make_figures.py
 python3 experiments/make_uieb_tables.py
 python3 experiments/make_panel_figures.py
-python3 experiments/build_latex_joe.py
 ```
+
+The typeset manuscript and submission package are kept **out of this
+repository** — the repo ships code, manifests, measured results and figure
+artwork only. Every number in the current Journal of Electronic Imaging
+submission traces back to the committed `results/merged_results/`,
+`results/physinr_results_v4/` and `results/ablations/` JSON files.
 
 ## Tests
 
