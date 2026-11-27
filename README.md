@@ -8,8 +8,6 @@ Imaging* (SPIE, ISSN 1017-9909). It contains the complete evaluation code
 (HydroBench), the PhysINR-Zero method and its trained checkpoint, the dataset
 manifests, and the measured results behind every number in the manuscript.
 The manuscript source and submission package are kept out of the repository.
-Earlier versions of the manuscript were submitted to the IEEE Journal of
-Oceanic Engineering, Neurocomputing and Displays.
 
 ## Authors
 

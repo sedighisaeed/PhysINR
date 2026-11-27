@@ -2,9 +2,7 @@ cff-version: 1.2.0
 title: "PhysINR-Zero: zero-shot underwater image enhancement with physics-constrained coordinate fields"
 message: >-
   If you use this software or the benchmark results, please cite the
-  accompanying manuscript (Journal of Electronic Imaging submission,
-  SPIE; earlier versions were submitted to the IEEE Journal of Oceanic
-  Engineering, Neurocomputing and Displays).
+  accompanying manuscript (Journal of Electronic Imaging submission, SPIE).
 authors:
   - family-names: Hosseini
     given-names: Ali
